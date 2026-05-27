@@ -1,5 +1,6 @@
-from sklearn import datasets
+from sklearn import datasets, metrics
 from sklearn.model_selection import train_test_split
+from sklearn.neighbors import KNeighborsClassifier
 
 
 def main():
@@ -19,8 +20,24 @@ def main():
         random_state=4
     )
 
-    print("X_train shape:", X_train.shape)
+    print("\nX_train shape:", X_train.shape)
     print("X_test shape:", X_test.shape)
+
+    knn = KNeighborsClassifier(n_neighbors=6)
+    knn.fit(X_train, y_train)
+
+    y_pred = knn.predict(X_test)
+
+    score = metrics.accuracy_score(y_test, y_pred)
+
+    print("\nModel: KNeighborsClassifier")
+    print("Accuracy:", score)
+
+    print("\nFirst 10 predictions:")
+    print(y_pred[:10])
+
+    print("\nFirst 10 actual labels:")
+    print(y_test[:10])
 
 
 if __name__ == "__main__":
